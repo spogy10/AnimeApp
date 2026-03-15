@@ -42,7 +42,7 @@ public class SettingsActivity extends AppCompatActivity { //cut off year at 1917
         setSupportActionBar(toolbar);
         defaultYear = Global.getDefaultYear(this);
         defaultSeason = Global.getDefaultSeason(this);
-        yearAdapter = new ArrayAdapter<Integer>(this, R.layout.support_simple_spinner_dropdown_item, getYearArrayList());
+        yearAdapter = new ArrayAdapter<Integer>(this, android.support.v7.appcompat.R.layout.support_simple_spinner_dropdown_item, getYearArrayList());
 
         year = (Spinner) findViewById(R.id.spYear);
         year.setAdapter(yearAdapter);

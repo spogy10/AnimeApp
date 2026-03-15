@@ -1,12 +1,12 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 26
-
+    compileSdk 34
+    namespace "com.jr.poliv.animeapp"
     defaultConfig {
         applicationId "com.jr.poliv.animeapp"
-        minSdkVersion 21
-        targetSdkVersion 26
+        minSdk 27
+        targetSdk 34
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"

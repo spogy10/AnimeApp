@@ -170,31 +170,37 @@ public class MainActivity extends AppCompatActivity implements LoaderManager.Loa
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
 
-        switch (item.getItemId()){
-            case R.id.refresh:
-                refresh();
-                return true;
 
-            case R.id.update:
-                update();
-                return true;
+        int itemId = item.getItemId();
 
-            case R.id.online_mode:
-                item.setChecked(!item.isChecked());
-                changeDataMode(item.isChecked());
-                return true;
-
-            case R.id.favourites:
-                startActivity(new Intent(this, FavAnimeActivity.class));
-                return true;
-
-            case R.id.settings:
-                startActivityForResult(new Intent(this, SettingsActivity.class), 0);
-                return true;
-
-            default: return super.onOptionsItemSelected(item);
+        if(itemId == R.id.refresh){
+            refresh();
+            return true;
         }
 
+        if(itemId == R.id.update){
+            update();
+            return true;
+        }
+
+        if(itemId == R.id.online_mode){
+            item.setChecked(!item.isChecked());
+            changeDataMode(item.isChecked());
+            return true;
+        }
+
+
+        if(itemId == R.id.favourites){
+            startActivity(new Intent(this, FavAnimeActivity.class));
+            return true;
+        }
+
+        if(itemId == R.id.settings){
+            startActivityForResult(new Intent(this, SettingsActivity.class), 0);
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 
     private void refresh() {

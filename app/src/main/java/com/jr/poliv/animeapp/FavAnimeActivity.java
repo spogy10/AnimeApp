@@ -178,25 +178,23 @@ public class FavAnimeActivity extends AppCompatActivity implements LoaderManager
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
 
-        switch (item.getItemId()){
-            case R.id.refresh:
-                refresh();
-                return true;
-
-            case R.id.online_mode:
-                item.setChecked(!item.isChecked());
-                changeDataMode(item.isChecked());
-                return true;
-
-            case R.id.settings:
-                startActivityForResult(new Intent(this, SettingsActivity.class), 0);
-                return true;
-
-            default: return super.onOptionsItemSelected(item);
+        if (id == R.id.refresh) {
+            refresh();
+            return true;
+        } else if (id == R.id.online_mode) {
+            item.setChecked(!item.isChecked());
+            changeDataMode(item.isChecked());
+            return true;
+        } else if (id == R.id.settings) {
+            startActivityForResult(new Intent(this, SettingsActivity.class), 0);
+            return true;
+        } else {
+            return super.onOptionsItemSelected(item);
         }
-
     }
+
 
     private void refresh() {
         getLoaderManager().restartLoader(0, null, this);
